@@ -1,0 +1,192 @@
+/* ============================================================
+   VS Code Copilot Agent — Chainlit Theme
+   Matches the compact step-progress UI shown in the reference
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+/* ── Global typography ─────────────────────────────────────── */
+*, *::before, *::after {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+/* ── Step container — the collapsible accordion row ────────── */
+
+/* Outer wrapper for each top-level step */
+[class*="step"] > div,
+[data-testid*="step"],
+details {
+  border: none !important;
+  background: transparent !important;
+  margin: 0 !important;
+}
+
+/* Make summary / step header look like "Worked for Xm ∨" */
+summary,
+button[class*="AccordionSummary"],
+[class*="AccordionSummary"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 3px 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  min-height: unset !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #cccccc !important;
+  cursor: pointer !important;
+  letter-spacing: 0 !important;
+  user-select: none;
+}
+
+summary::-webkit-details-marker { display: none !important; }
+
+summary:hover,
+[class*="AccordionSummary"]:hover {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+/* Opened state — caret points down */
+details[open] > summary {
+  color: #d4d4d4 !important;
+}
+
+/* ── Nested sub-step rows ─────────────────────────────────── */
+/* "Explored 1 file >"  /  "Ran .venv\Scripts\python.exe >" */
+
+[class*="AccordionDetails"] > *,
+details > *:not(summary) {
+  padding-left: 20px !important;
+}
+
+/* Each nested child step row */
+[class*="AccordionDetails"] [class*="AccordionSummary"],
+details > details > summary,
+details > div > summary {
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  color: #9d9d9d !important;
+  padding: 2px 0 2px 0 !important;
+}
+
+[class*="AccordionDetails"] [class*="AccordionSummary"]:hover,
+details > details > summary:hover {
+  color: #cccccc !important;
+}
+
+/* Thin left border for nesting depth */
+[class*="AccordionDetails"],
+details > *:not(summary) {
+  border-left: 1.5px solid #2d2d2d !important;
+  margin-left: 6px !important;
+  padding-left: 14px !important;
+}
+
+/* ── Chevron / expand arrow ───────────────────────────────── */
+[class*="ExpandMore"],
+[class*="expandIcon"],
+summary::after {
+  font-size: 11px !important;
+  color: #606060 !important;
+  margin-left: 2px !important;
+  transition: transform 0.15s ease !important;
+}
+
+/* ── Step output / body content ──────────────────────────── */
+[class*="AccordionDetails"],
+details > p,
+details > div:not([class*="AccordionSummary"]) {
+  font-size: 12px !important;
+  color: #858585 !important;
+  line-height: 1.55 !important;
+  padding: 4px 0 6px 0 !important;
+}
+
+/* ── Error row styling (red) ─────────────────────────────── */
+[class*="isError"] [class*="AccordionSummary"],
+[class*="error"] summary,
+[data-is-error="true"] summary {
+  color: #f14c4c !important;
+}
+
+/* ── Code blocks inside steps ────────────────────────────── */
+pre, code {
+  font-family: 'Consolas', 'Courier New', monospace !important;
+  font-size: 11.5px !important;
+  background: #1a1a1a !important;
+  border: 1px solid #2a2a2a !important;
+  border-radius: 3px !important;
+  color: #ce9178 !important;
+}
+
+pre {
+  padding: 8px 10px !important;
+  overflow-x: auto !important;
+}
+
+code {
+  padding: 1px 5px !important;
+}
+
+/* ── Assistant message bubble ────────────────────────────── */
+/* Make the final streamed answer look clean / no bubble box */
+[class*="assistant"] [class*="MessageContent"],
+[class*="message-content"] {
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+  color: #d4d4d4 !important;
+}
+
+/* ── Heading hierarchy inside messages ───────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600 !important;
+  color: #e0e0e0 !important;
+  margin-top: 0.6em !important;
+  margin-bottom: 0.3em !important;
+}
+
+h1 { font-size: 1.3rem !important; }
+h2 { font-size: 1.15rem !important; }
+h3 { font-size: 1rem !important; }
+
+/* ── Scrollbars — VS Code thin-track style ───────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #3c3c3c; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #505050; }
+
+/* ── Timing badge next to step name ──────────────────────── */
+/* e.g. "Planning  · 3s" — the " · Xs" portion is dimmer */
+[class*="AccordionSummary"] span,
+summary span {
+  opacity: 0.55;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+}
+
+/* ── Remove default MUI accordion chrome ─────────────────── */
+[class*="MuiAccordion-root"] {
+  box-shadow: none !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+[class*="MuiAccordion-root"]::before {
+  display: none !important;
+}
+
+[class*="MuiPaper-root"] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ── Input composer ──────────────────────────────────────── */
+[class*="composer"],
+[class*="Composer"],
+textarea {
+  font-size: 13.5px !important;
+  border-radius: 8px !important;
+}
